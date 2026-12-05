@@ -143,7 +143,7 @@ export function HeroReel({ site }: { site: SiteData }) {
         <h1
           aria-label={site.name}
           data-text={displayText}
-          className={`type-hero anaglyph-glitch ${
+          className={`type-hero !text-[clamp(48px,16vw,76px)] min-[810px]:!text-[132px] lg:!text-[200px] whitespace-nowrap anaglyph-glitch ${
             phase === "in"
               ? "anaglyph-glitch--in"
               : phase === "visible"
