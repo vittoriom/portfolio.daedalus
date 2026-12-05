@@ -61,12 +61,13 @@ export function VideoInline({
               <img
                 src={poster}
                 alt={title}
-                className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.015] transition-all duration-500"
+                className="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.015] transition-all duration-500"
               />
             )}
             <div className="absolute inset-0 bg-black/25 group-hover:bg-black/15 transition-colors" />
-            <span className="relative z-10 px-5 py-3 border border-[var(--text-primary)]/40 bg-black/60 backdrop-blur-sm type-mono-nav text-[var(--text-primary)] group-hover:bg-[var(--text-primary)] group-hover:text-[var(--bg)] transition-colors">
-              ▶ PLAY
+            <span className="relative z-10 inline-flex items-center gap-2 whitespace-nowrap px-5 py-3 border border-[var(--text-primary)]/40 bg-black/60 backdrop-blur-sm type-mono-nav text-[var(--text-primary)] group-hover:bg-[var(--text-primary)] group-hover:text-[var(--bg)] transition-colors">
+              <span>▶</span>
+              <span>PLAY</span>
             </span>
           </button>
         ) : vimeoEmbed ? (
