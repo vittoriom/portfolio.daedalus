@@ -1,0 +1,116 @@
+import { defineArrayMember, defineField, defineType } from "sanity";
+
+export const siteSettingsType = defineType({
+  name: "siteSettings",
+  title: "Site Settings",
+  type: "document",
+  fields: [
+    defineField({
+      name: "name",
+      title: "Filmmaker Name",
+      type: "string",
+      initialValue: "Marco Monaco",
+    }),
+    defineField({
+      name: "roleBadge",
+      title: "Header Role Badge",
+      type: "string",
+      initialValue: "Director",
+    }),
+    defineField({
+      name: "heroSubtitle",
+      title: "Hero Subtitle",
+      type: "string",
+      initialValue: "Director · Storytelling, Narrative, Reels",
+    }),
+    defineField({
+      name: "tagline",
+      title: "Footer Tagline",
+      type: "string",
+      initialValue: "Independent filmmaker · Direction & cinematography",
+    }),
+    defineField({
+      name: "heroVideo",
+      title: "Hero / Showreel Video (MP4)",
+      type: "file",
+      options: { accept: "video/mp4,video/webm" },
+    }),
+    defineField({
+      name: "heroVideoUrl",
+      title: "Hero / Showreel Video URL (fallback)",
+      type: "url",
+    }),
+    defineField({
+      name: "heroPoster",
+      title: "Hero Poster Image",
+      type: "image",
+      options: { hotspot: true },
+    }),
+    defineField({
+      name: "showreelLabel",
+      title: "Showreel Modal Label",
+      type: "string",
+      initialValue: "SHOWREEL 2026 · MARCO MONACO",
+    }),
+    defineField({
+      name: "statement",
+      title: "Home Statement",
+      type: "text",
+      rows: 3,
+    }),
+    defineField({
+      name: "disciplines",
+      title: "Disciplines Line",
+      type: "string",
+      initialValue: "DIRECTION · CINEMATOGRAPHY · EDITING",
+    }),
+    defineField({
+      name: "aboutHeroImage",
+      title: "About Hero Image (2.39:1)",
+      type: "image",
+      options: { hotspot: true },
+    }),
+    defineField({
+      name: "aboutSubtitle",
+      title: "About Subtitle",
+      type: "string",
+      initialValue: "INDEPENDENT FILMMAKER",
+    }),
+    defineField({
+      name: "biography",
+      title: "Biography",
+      type: "text",
+      rows: 4,
+    }),
+    defineField({
+      name: "equipment",
+      title: "Equipment & Workflow",
+      type: "text",
+      rows: 4,
+    }),
+    defineField({
+      name: "email",
+      title: "Contact Email",
+      type: "string",
+    }),
+    defineField({
+      name: "socials",
+      title: "Social Links",
+      type: "array",
+      of: [
+        defineArrayMember({
+          type: "object",
+          fields: [
+            defineField({ name: "label", title: "Label", type: "string" }),
+            defineField({ name: "href", title: "URL", type: "url" }),
+          ],
+        }),
+      ],
+    }),
+  ],
+  preview: {
+    prepare() {
+      return { title: "Site Settings" };
+    },
+  },
+});

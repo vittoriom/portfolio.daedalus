@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0b0b0b;
+  --surface: #151515;
+  --border: #242424;
+  --text-primary: #edeae4;
+  --text-hover: #e8e6df;
+  --text-muted: #8c8780;
+  --accent-red: #ff7b72;
+  --accent-green: #46c38a;
+  --black: #000000;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--text-primary);
+    color: var(--bg);
+  }
+}
+
+/* Typography Presets — 1:1 from daedalus.framer.ai */
+.type-hero {
+  font-family: var(--font-big-shoulders), "Big Shoulders Display", sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.85em;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  font-size: 200px;
+}
+
+.type-section {
+  font-family: var(--font-big-shoulders), "Big Shoulders Display", sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1em;
+  letter-spacing: 0em;
+  color: var(--text-primary);
+  font-size: 56px;
+}
+
+.type-card-title {
+  font-family: var(--font-big-shoulders), "Big Shoulders Display", sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  line-height: 1.1em;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+  font-size: 28px;
+}
+
+.type-body {
+  font-family: var(--font-inter), "Inter", sans-serif;
+  font-weight: 400;
+  line-height: 1.55em;
+  letter-spacing: 0em;
+  color: var(--text-primary);
+  font-size: 19px;
+}
+
+.type-mono-nav {
+  font-family: var(--font-dm-mono), "DM Mono", ui-monospace, monospace;
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1em;
+  letter-spacing: 0.06em;
+  font-size: 13px;
+}
+
+.type-mono-meta {
+  font-family: var(--font-dm-mono), "DM Mono", ui-monospace, monospace;
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1.3em;
+  letter-spacing: 0.06em;
+  font-size: 12px;
+}
+
+@media (max-width: 1199px) and (min-width: 810px) {
+  .type-hero {
+    font-size: 132px;
+  }
+  .type-section {
+    font-size: 48px;
+  }
+  .type-card-title {
+    font-size: 26px;
+  }
+  .type-body {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 809px) {
+  .type-hero {
+    font-size: 76px;
+  }
+  .type-section {
+    font-size: 40px;
+  }
+  .type-card-title {
+    font-size: 22px;
+  }
+  .type-body {
+    font-size: 17px;
+  }
+  .type-mono-meta {
+    font-size: 11px;
+  }
+}
+
+@keyframes rec-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.animate-rec {
+  animation: rec-pulse 1.4s ease-in-out infinite;
+}
