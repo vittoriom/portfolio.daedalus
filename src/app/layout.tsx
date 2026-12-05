@@ -3,7 +3,7 @@ import { Big_Shoulders, DM_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { SITE } from "@/data/site";
 import { SiteShell } from "@/components/SiteShell";
-import { getSiteSettings } from "@/sanity/queries";
+import { getFilms, getSiteSettings } from "@/sanity/queries";
 
 const bigShoulders = Big_Shoulders({
   subsets: ["latin"],
@@ -27,25 +27,36 @@ const inter = Inter({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: SITE.metaTitle,
-  description: SITE.metaDescription,
-  icons: {
-    icon: SITE.favicon,
-  },
-  openGraph: {
-    type: "website",
-    title: SITE.metaTitle,
-    description: SITE.metaDescription,
-    images: [{ url: SITE.ogImage }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: SITE.metaTitle,
-    description: SITE.metaDescription,
-    images: [SITE.ogImage],
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const [site, films] = await Promise.all([getSiteSettings(), getFilms()]);
+  const isDefaultOg = site.ogImage === SITE.ogImage;
+  const shareImage =
+    !isDefaultOg
+      ? site.ogImage
+      : films[0]?.poster || site.heroPoster || site.ogImage;
+  const title = `${site.name} · Independent Filmmaker`;
+  const description = site.statement || SITE.metaDescription;
+
+  return {
+    title,
+    description,
+    icons: {
+      icon: SITE.favicon,
+    },
+    openGraph: {
+      type: "website",
+      title,
+      description,
+      images: [{ url: shareImage }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [shareImage],
+    },
+  };
+}
 
 export default async function RootLayout({
   children,

@@ -9,6 +9,7 @@ export interface SiteData {
   tagline: string;
   heroVideo: string;
   heroPoster: string;
+  ogImage: string;
   showreelVideo: string;
   showreelLabel: string;
   statement: string;
@@ -90,6 +91,7 @@ const SITE_SETTINGS_QUERY = `*[_type == "siteSettings" && _id == "siteSettings"]
   "heroVideoAssetUrl": heroVideo.asset->url,
   heroVideoUrl,
   "heroPosterAssetUrl": heroPoster.asset->url,
+  "ogImageAssetUrl": ogImage.asset->url,
   showreelLabel,
   statement,
   disciplines,
@@ -170,6 +172,7 @@ export async function getSiteSettings(): Promise<SiteData> {
     tagline: SITE.tagline,
     heroVideo: SITE.heroVideo,
     heroPoster: SITE.heroPoster,
+    ogImage: SITE.ogImage,
     showreelVideo: SITE.showreelVideo,
     showreelLabel: SITE.showreelLabel,
     statement: SITE.statement,
@@ -201,13 +204,21 @@ export async function getSiteSettings(): Promise<SiteData> {
       (doc.heroVideoUrl as string) ||
       fallback.heroVideo;
 
+    const heroPoster =
+      (doc.heroPosterAssetUrl as string) || fallback.heroPoster;
+    const ogImage =
+      (doc.ogImageAssetUrl as string) ||
+      (doc.heroPosterAssetUrl as string) ||
+      fallback.ogImage;
+
     return {
       name: (doc.name as string) || fallback.name,
       roleBadge: (doc.roleBadge as string) || fallback.roleBadge,
       heroSubtitle: (doc.heroSubtitle as string) || fallback.heroSubtitle,
       tagline: (doc.tagline as string) || fallback.tagline,
       heroVideo,
-      heroPoster: (doc.heroPosterAssetUrl as string) || fallback.heroPoster,
+      heroPoster,
+      ogImage,
       showreelVideo: heroVideo,
       showreelLabel: (doc.showreelLabel as string) || fallback.showreelLabel,
       statement: (doc.statement as string) || fallback.statement,

@@ -47,6 +47,14 @@ export const siteSettingsType = defineType({
       options: { hotspot: true },
     }),
     defineField({
+      name: "ogImage",
+      title: "Social Share Thumbnail (OG Image)",
+      description:
+        "Image shown when sharing the site link on WhatsApp, iMessage, Instagram, etc. (1200×630 recommended). Defaults to Hero Poster Image if empty.",
+      type: "image",
+      options: { hotspot: true },
+    }),
+    defineField({
       name: "showreelLabel",
       title: "Showreel Modal Label",
       type: "string",
