@@ -125,6 +125,25 @@
   }
 }
 
+.type-hero-reel {
+  font-family: var(--font-bebas-neue), "Bebas Neue", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  font-size: clamp(36px, 13vw, 76px);
+}
+
+@media (min-width: 810px) {
+  .type-hero-reel {
+    font-size: clamp(76px, 13.5vw, 132px);
+  }
+}
+
+@media (min-width: 1200px) {
+  .type-hero-reel {
+    font-size: clamp(132px, 14vw, 200px);
+  }
+}
+
 @keyframes rec-pulse {
   0%, 100% {
     opacity: 1;

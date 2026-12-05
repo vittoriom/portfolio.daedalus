@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
-import { Big_Shoulders, DM_Mono, Inter } from "next/font/google";
+import { Bebas_Neue, Big_Shoulders, DM_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { SITE } from "@/data/site";
 import { SiteShell } from "@/components/SiteShell";
 import { getFilms, getSiteSettings } from "@/sanity/queries";
+
+const bebasNeue = Bebas_Neue({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-bebas-neue",
+  display: "swap",
+});
 
 const bigShoulders = Big_Shoulders({
   subsets: ["latin"],
@@ -67,7 +74,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bigShoulders.variable} ${dmMono.variable} ${inter.variable}`}
+      className={`${bebasNeue.variable} ${bigShoulders.variable} ${dmMono.variable} ${inter.variable}`}
     >
       <body className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text-primary)]">
         <SiteShell site={site}>{children}</SiteShell>
