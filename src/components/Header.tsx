@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { SITE } from "@/data/site";
+import type { SiteData } from "@/sanity/queries";
 import { useReel } from "./ReelContext";
 
 const NAV_LINKS = [
@@ -12,7 +12,7 @@ const NAV_LINKS = [
   { label: "CONTACT", href: "/contact" },
 ];
 
-export function Header() {
+export function Header({ site }: { site: SiteData }) {
   const pathname = usePathname();
   const { openReel } = useReel();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -39,10 +39,10 @@ export function Header() {
           className="flex items-center gap-3 no-underline group"
         >
           <span className="type-mono-nav text-[var(--text-primary)] group-hover:text-[var(--text-hover)] transition-colors">
-            {SITE.name}
+            {site.name}
           </span>
           <span className="type-mono-meta text-[var(--text-muted)] hidden sm:inline">
-            {SITE.roleBadge}
+            {site.roleBadge}
           </span>
         </Link>
 
@@ -123,7 +123,7 @@ export function Header() {
           </nav>
 
           <div className="flex flex-wrap items-center gap-6">
-            {SITE.footerSocials.map((s) => (
+            {site.footerSocials.map((s) => (
               <a
                 key={s.label}
                 href={s.href}

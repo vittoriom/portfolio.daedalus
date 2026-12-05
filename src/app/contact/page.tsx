@@ -3,6 +3,8 @@ import { SITE } from "@/data/site";
 import { getSiteSettings } from "@/sanity/queries";
 import { EmailCopy } from "@/components/EmailCopy";
 
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: `Contact · ${SITE.name}`,
   description: `Get in touch with ${SITE.name}.`,

@@ -6,6 +6,8 @@ import { getFilm, getFilms, getNextFilmFromList } from "@/sanity/queries";
 import { VideoInline } from "@/components/VideoInline";
 import { StillsGallery } from "@/components/StillsGallery";
 
+export const revalidate = 60;
+
 interface PageProps {
   params: Promise<{ slug: string }>;
 }

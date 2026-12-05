@@ -1,8 +1,8 @@
 "use client";
 
-import { SITE } from "@/data/site";
+import type { SiteData } from "@/sanity/queries";
 
-export function Footer() {
+export function Footer({ site }: { site: SiteData }) {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -13,16 +13,16 @@ export function Footer() {
         {/* Left: Copyright & Tagline */}
         <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-3 sm:gap-x-8 flex-1 w-full lg:w-auto">
           <p className="type-mono-meta text-[var(--text-primary)]">
-            {SITE.copyright}
+            {site.copyright}
           </p>
           <p className="type-mono-meta text-[var(--text-muted)]">
-            {SITE.tagline}
+            {site.tagline}
           </p>
         </div>
 
         {/* Right: Socials + Back to top */}
         <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-          {SITE.footerSocials.map((s) => (
+          {site.footerSocials.map((s) => (
             <a
               key={s.label}
               href={s.href}

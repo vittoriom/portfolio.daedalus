@@ -3,6 +3,8 @@ import { getFilms, getSiteSettings } from "@/sanity/queries";
 import { HeroReel } from "@/components/HeroReel";
 import { FilmTile } from "@/components/FilmTile";
 
+export const revalidate = 60;
+
 export default async function HomePage() {
   const [films, site] = await Promise.all([getFilms(), getSiteSettings()]);
   const featured = films.filter((f) => f.featured);
@@ -13,7 +15,7 @@ export default async function HomePage() {
   return (
     <div className="w-full flex flex-col items-center bg-[var(--bg)]">
       {/* Full-bleed Showreel Hero */}
-      <HeroReel />
+      <HeroReel site={site} />
 
       {/* Director Statement */}
       <section className="w-full max-w-[1440px] px-4 min-[810px]:px-6 pt-[72px] min-[810px]:pt-[104px] lg:pt-[144px] flex flex-col items-center text-center gap-6">

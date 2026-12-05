@@ -3,6 +3,7 @@ import { Big_Shoulders, DM_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { SITE } from "@/data/site";
 import { SiteShell } from "@/components/SiteShell";
+import { getSiteSettings } from "@/sanity/queries";
 
 const bigShoulders = Big_Shoulders({
   subsets: ["latin"],
@@ -46,18 +47,19 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const site = await getSiteSettings();
   return (
     <html
       lang="en"
       className={`${bigShoulders.variable} ${dmMono.variable} ${inter.variable}`}
     >
       <body className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text-primary)]">
-        <SiteShell>{children}</SiteShell>
+        <SiteShell site={site}>{children}</SiteShell>
       </body>
     </html>
   );

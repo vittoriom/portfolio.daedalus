@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { SITE } from "@/data/site";
 import { getSiteSettings } from "@/sanity/queries";
 
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: `About · ${SITE.name}`,
   description: SITE.about.biography,

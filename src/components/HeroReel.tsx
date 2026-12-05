@@ -1,11 +1,11 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { SITE } from "@/data/site";
+import type { SiteData } from "@/sanity/queries";
 import { Timecode } from "./Timecode";
 import { useReel } from "./ReelContext";
 
-export function HeroReel() {
+export function HeroReel({ site }: { site: SiteData }) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [muted, setMuted] = useState(true);
   const { openReel } = useReel();
@@ -29,8 +29,8 @@ export function HeroReel() {
       {/* Background Looping Reel */}
       <video
         ref={videoRef}
-        src={SITE.heroVideo}
-        poster={SITE.heroPoster}
+        src={site.heroVideo}
+        poster={site.heroPoster}
         autoPlay
         loop
         muted={muted}
@@ -52,11 +52,11 @@ export function HeroReel() {
 
       {/* Bottom Hero Title & Controls */}
       <div className="absolute inset-x-0 bottom-0 px-4 min-[810px]:px-6 pb-8 min-[810px]:pb-16 flex flex-col gap-6 min-[810px]:gap-8">
-        <h1 className="type-hero text-[var(--text-primary)]">{SITE.name}</h1>
+        <h1 className="type-hero text-[var(--text-primary)]">{site.name}</h1>
 
         <div className="flex flex-col min-[810px]:flex-row min-[810px]:items-center justify-between gap-4">
           <p className="type-mono-meta text-[var(--text-muted)]">
-            {SITE.heroSubtitle}
+            {site.heroSubtitle}
           </p>
 
           <div className="flex flex-wrap items-center gap-4 min-[810px]:gap-8">

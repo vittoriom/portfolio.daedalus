@@ -1,4 +1,4 @@
-import { revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { NextResponse, type NextRequest } from "next/server";
 
 export async function POST(req: NextRequest) {
@@ -11,8 +11,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid secret" }, { status: 401 });
   }
 
-  revalidateTag("films", "max");
-  revalidateTag("siteSettings", "max");
+  revalidateTag("films", { expire: 0 });
+  revalidateTag("siteSettings", { expire: 0 });
+  revalidatePath("/", "layout");
 
   return NextResponse.json({
     revalidated: true,

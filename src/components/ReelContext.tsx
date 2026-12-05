@@ -8,7 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { SITE } from "@/data/site";
+import type { SiteData } from "@/sanity/queries";
 
 interface ReelContextValue {
   openReel: () => void;
@@ -26,7 +26,13 @@ export function useReel() {
   return useContext(ReelContext);
 }
 
-export function ReelProvider({ children }: { children: ReactNode }) {
+export function ReelProvider({
+  site,
+  children,
+}: {
+  site: SiteData;
+  children: ReactNode;
+}) {
   const [isOpen, setIsOpen] = useState(false);
 
   const openReel = useCallback(() => setIsOpen(true), []);
@@ -55,12 +61,12 @@ export function ReelProvider({ children }: { children: ReactNode }) {
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/94 select-none"
           role="dialog"
           aria-modal="true"
-          aria-label={SITE.showreelLabel}
+          aria-label={site.showreelLabel}
           onClick={closeReel}
         >
           {/* Top-left label */}
           <div className="type-mono-meta fixed top-[30px] left-4 md:left-6 text-[var(--text-muted)] pointer-events-none">
-            {SITE.showreelLabel}
+            {site.showreelLabel}
           </div>
 
           {/* Top-right close button */}
@@ -78,8 +84,8 @@ export function ReelProvider({ children }: { children: ReactNode }) {
             onClick={(e) => e.stopPropagation()}
           >
             <video
-              src={SITE.showreelVideo}
-              poster={SITE.heroPoster}
+              src={site.showreelVideo}
+              poster={site.heroPoster}
               controls
               autoPlay
               playsInline
