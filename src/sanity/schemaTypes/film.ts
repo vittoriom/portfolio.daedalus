@@ -38,10 +38,9 @@ export const filmType = defineType({
       type: "string",
       options: {
         list: [
-          { title: "Commercial", value: "Commercial" },
-          { title: "Music video", value: "Music video" },
           { title: "Narrative", value: "Narrative" },
           { title: "Documentary", value: "Documentary" },
+          { title: "Backstage", value: "Backstage" },
           { title: "Film", value: "Film" },
           { title: "TV", value: "TV" },
           { title: "Theatre", value: "Theatre" },

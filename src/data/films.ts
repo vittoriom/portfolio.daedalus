@@ -1,8 +1,9 @@
 export type FilmCategory =
-  | "Commercial"
-  | "Music video"
   | "Narrative"
   | "Documentary"
+  | "Backstage"
+  | "Commercial"
+  | "Music video"
   | "Film"
   | "TV"
   | "Theatre"
@@ -681,10 +682,9 @@ export const FILMS: Film[] = [
 
 export const WORK_CATEGORIES: ("All" | FilmCategory)[] = [
   "All",
-  "Commercial",
-  "Music video",
   "Narrative",
   "Documentary",
+  "Backstage",
 ];
 
 export function getFilmBySlug(slug: string): Film | undefined {
