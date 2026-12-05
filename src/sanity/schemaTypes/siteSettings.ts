@@ -84,7 +84,15 @@ export const siteSettingsType = defineType({
     }),
     defineField({
       name: "equipment",
-      title: "Equipment & Workflow",
+      title: "Equipment",
+      description: "Camera bodies, lenses, lighting, audio gear",
+      type: "text",
+      rows: 4,
+    }),
+    defineField({
+      name: "workflow",
+      title: "Workflow",
+      description: "Capture, editing, colour grading and delivery workflow",
       type: "text",
       rows: 4,
     }),

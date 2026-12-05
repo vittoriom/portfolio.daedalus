@@ -27,7 +27,9 @@ export const SITE = {
     biography:
       "Marco Monaco is an independent filmmaker working across direction and cinematography. His practice brings together narrative film, documentary and music-led projects, with an interest in people and the places they inhabit.",
     equipment:
-      "A project-led approach to camera, lenses and lighting. Camera packages are selected for each story, with a consistent workflow from capture through edit and colour. Replace this note with your camera bodies, favourite lenses and post-production setup.",
+      "A project-led approach to camera, lenses and lighting. Camera packages are selected for each story. Replace this note with your camera bodies and favourite lenses.",
+    workflow:
+      "A consistent workflow from capture through edit and colour grading. Replace this note with your post-production setup and delivery pipeline.",
   },
   contact: {
     email: "hello@marcomonaco.example",

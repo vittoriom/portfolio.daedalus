@@ -41,20 +41,28 @@ export default async function AboutPage() {
       <section className="w-full max-w-[1440px] px-4 min-[810px]:px-6 pt-[72px] min-[810px]:pt-[104px] lg:pt-[144px] flex flex-col gap-6">
         <div className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-6 lg:gap-12 border-t border-[var(--border)] pt-8">
           <h2 className="type-mono-meta text-[var(--text-muted)]">BIOGRAPHY</h2>
-          <p className="type-body max-w-[680px] text-[var(--text-primary)]">
+          <p className="type-body max-w-[680px] whitespace-pre-line text-[var(--text-primary)]">
             {site.about.biography}
           </p>
         </div>
       </section>
 
-      {/* Equipment & Workflow */}
+      {/* Equipment */}
       <section className="w-full max-w-[1440px] px-4 min-[810px]:px-6 pt-16 min-[810px]:pt-24 flex flex-col gap-6">
         <div className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-6 lg:gap-12 border-t border-[var(--border)] pt-8">
-          <h2 className="type-mono-meta text-[var(--text-muted)]">
-            EQUIPMENT &amp; WORKFLOW
-          </h2>
-          <p className="type-body max-w-[680px] text-[var(--text-primary)]">
+          <h2 className="type-mono-meta text-[var(--text-muted)]">EQUIPMENT</h2>
+          <p className="type-body max-w-[680px] whitespace-pre-line text-[var(--text-primary)]">
             {site.about.equipment}
+          </p>
+        </div>
+      </section>
+
+      {/* Workflow */}
+      <section className="w-full max-w-[1440px] px-4 min-[810px]:px-6 pt-16 min-[810px]:pt-24 flex flex-col gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-6 lg:gap-12 border-t border-[var(--border)] pt-8">
+          <h2 className="type-mono-meta text-[var(--text-muted)]">WORKFLOW</h2>
+          <p className="type-body max-w-[680px] whitespace-pre-line text-[var(--text-primary)]">
+            {site.about.workflow}
           </p>
         </div>
       </section>

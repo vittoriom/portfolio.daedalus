@@ -18,6 +18,7 @@ export interface SiteData {
     subtitle: string;
     biography: string;
     equipment: string;
+    workflow: string;
   };
   contact: {
     email: string;
@@ -96,6 +97,7 @@ const SITE_SETTINGS_QUERY = `*[_type == "siteSettings" && _id == "siteSettings"]
   aboutSubtitle,
   biography,
   equipment,
+  workflow,
   email,
   socials[]{ label, href }
 }`;
@@ -216,6 +218,7 @@ export async function getSiteSettings(): Promise<SiteData> {
         subtitle: (doc.aboutSubtitle as string) || fallback.about.subtitle,
         biography: (doc.biography as string) || fallback.about.biography,
         equipment: (doc.equipment as string) || fallback.about.equipment,
+        workflow: (doc.workflow as string) || fallback.about.workflow,
       },
       contact: {
         email: (doc.email as string) || fallback.contact.email,
