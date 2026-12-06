@@ -1,6 +1,7 @@
 import { FILMS, type AspectRatio, type Film, type FilmCategory } from "@/data/films";
 import { SITE } from "@/data/site";
 import { sanityClient } from "./client";
+import { optimizeSanityImage } from "./image";
 
 export interface SiteData {
   name: string;
@@ -141,7 +142,7 @@ export async function getFilms(): Promise<Film[]> {
     const docs = await sanityClient.fetch<RawSanityFilm[]>(
       FILMS_QUERY,
       {},
-      { next: { revalidate: 60, tags: ["films"] } }
+      { next: { revalidate: 3600, tags: ["films"] } }
     );
     if (!docs || docs.length === 0) return FILMS;
     return docs.map(mapSanityFilm);
@@ -190,7 +191,7 @@ export async function getSiteSettings(): Promise<SiteData> {
     const doc = await sanityClient.fetch<Record<string, unknown> | null>(
       SITE_SETTINGS_QUERY,
       {},
-      { next: { revalidate: 60, tags: ["siteSettings"] } }
+      { next: { revalidate: 3600, tags: ["siteSettings"] } }
     );
     if (!doc) return fallback;
 
@@ -204,12 +205,16 @@ export async function getSiteSettings(): Promise<SiteData> {
       (doc.heroVideoUrl as string) ||
       fallback.heroVideo;
 
-    const heroPoster =
-      (doc.heroPosterAssetUrl as string) || fallback.heroPoster;
-    const ogImage =
+    const heroPoster = optimizeSanityImage(
+      (doc.heroPosterAssetUrl as string) || fallback.heroPoster,
+      { width: 1920, quality: 78 }
+    );
+    const ogImage = optimizeSanityImage(
       (doc.ogImageAssetUrl as string) ||
-      (doc.heroPosterAssetUrl as string) ||
-      fallback.ogImage;
+        (doc.heroPosterAssetUrl as string) ||
+        fallback.ogImage,
+      { width: 1200, height: 630, fit: "crop", quality: 80 }
+    );
 
     return {
       name: (doc.name as string) || fallback.name,

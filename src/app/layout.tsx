@@ -3,6 +3,7 @@ import { Bebas_Neue, DM_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { SITE } from "@/data/site";
 import { SiteShell } from "@/components/SiteShell";
+import { optimizeSanityImage } from "@/sanity/image";
 import { getFilms, getSiteSettings } from "@/sanity/queries";
 
 const bebasNeue = Bebas_Neue({
@@ -29,10 +30,12 @@ const inter = Inter({
 export async function generateMetadata(): Promise<Metadata> {
   const [site, films] = await Promise.all([getSiteSettings(), getFilms()]);
   const isDefaultOg = site.ogImage === SITE.ogImage;
-  const shareImage =
+  const shareImage = optimizeSanityImage(
     !isDefaultOg
       ? site.ogImage
-      : films[0]?.poster || site.heroPoster || site.ogImage;
+      : films[0]?.poster || site.heroPoster || site.ogImage,
+    { width: 1200, height: 630, fit: "crop", quality: 80 }
+  );
   const title = `${site.name} · Independent Filmmaker`;
   const description = site.statement || SITE.metaDescription;
 

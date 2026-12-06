@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { SITE } from "@/data/site";
+import { buildSanitySrcSet, optimizeSanityImage } from "@/sanity/image";
 import { getSiteSettings } from "@/sanity/queries";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: `About · ${SITE.name}`,
@@ -17,8 +18,11 @@ export default async function AboutPage() {
       {/* 2.39:1 Cinema Hero */}
       <section className="relative w-full aspect-[16/10] min-[810px]:aspect-[2.39/1] bg-black overflow-hidden flex flex-col justify-end">
         <img
-          src={site.about.heroImage}
+          src={optimizeSanityImage(site.about.heroImage, { width: 1600, quality: 80 })}
+          srcSet={buildSanitySrcSet(site.about.heroImage, [640, 1024, 1440, 1920], 80)}
+          sizes="100vw"
           alt={site.name}
+          decoding="async"
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div

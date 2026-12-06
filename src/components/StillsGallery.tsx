@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { FilmStill } from "@/data/films";
+import { buildSanitySrcSet, optimizeSanityImage } from "@/sanity/image";
 
 interface StillsGalleryProps {
   stills: FilmStill[];
@@ -46,9 +47,12 @@ export function StillsGallery({ stills }: StillsGalleryProps) {
                 className="w-full aspect-[16/9] overflow-hidden bg-[var(--surface)] cursor-zoom-in block"
               >
                 <img
-                  src={still.src}
+                  src={optimizeSanityImage(still.src, { width: 960, quality: 78 })}
+                  srcSet={buildSanitySrcSet(still.src, [480, 800, 1200], 78)}
+                  sizes="(min-width: 768px) 50vw, 100vw"
                   alt={still.alt}
                   loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-500"
                 />
               </button>
@@ -81,7 +85,16 @@ export function StillsGallery({ stills }: StillsGalleryProps) {
           </button>
 
           <img
-            src={stills[activeIdx].src}
+            src={optimizeSanityImage(stills[activeIdx].src, {
+              width: 1920,
+              quality: 82,
+            })}
+            srcSet={buildSanitySrcSet(
+              stills[activeIdx].src,
+              [960, 1440, 1920],
+              82
+            )}
+            sizes="100vw"
             alt={stills[activeIdx].alt}
             onClick={(e) => e.stopPropagation()}
             className="max-w-full max-h-[82vh] object-contain"

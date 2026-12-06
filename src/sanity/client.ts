@@ -11,6 +11,6 @@ export const sanityClient = isSanityConfigured
       projectId: sanityProjectId,
       dataset: sanityDataset,
       apiVersion: sanityApiVersion,
-      useCdn: false,
+      useCdn: true,
     })
   : null;

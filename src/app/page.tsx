@@ -3,7 +3,7 @@ import { getFilms, getSiteSettings } from "@/sanity/queries";
 import { HeroReel } from "@/components/HeroReel";
 import { FilmTile } from "@/components/FilmTile";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export default async function HomePage() {
   const [films, site] = await Promise.all([getFilms(), getSiteSettings()]);

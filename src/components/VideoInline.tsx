@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { AspectRatio } from "@/data/films";
+import { buildSanitySrcSet, optimizeSanityImage } from "@/sanity/image";
 
 interface VideoInlineProps {
   title: string;
@@ -59,8 +60,11 @@ export function VideoInline({
           >
             {poster && (
               <img
-                src={poster}
+                src={optimizeSanityImage(poster, { width: 1280, quality: 80 })}
+                srcSet={buildSanitySrcSet(poster, [640, 960, 1280, 1600], 80)}
+                sizes="(min-width: 1280px) 1280px, 100vw"
                 alt={title}
+                decoding="async"
                 className="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.015] transition-all duration-500"
               />
             )}
@@ -81,7 +85,7 @@ export function VideoInline({
         ) : previewClip ? (
           <video
             src={previewClip}
-            poster={poster}
+            poster={optimizeSanityImage(poster, { width: 1280, quality: 80 })}
             controls
             autoPlay
             playsInline

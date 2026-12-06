@@ -3,7 +3,7 @@ import { WorkCatalog } from "@/components/WorkCatalog";
 import { SITE } from "@/data/site";
 import { getFilms } from "@/sanity/queries";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: `Work · ${SITE.name}`,

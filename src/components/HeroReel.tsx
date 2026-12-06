@@ -25,11 +25,34 @@ function corruptSomeLetters(text: string, count: number): string {
 }
 
 export function HeroReel({ site }: { site: SiteData }) {
+  const sectionRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [muted, setMuted] = useState(true);
+  const [inView, setInView] = useState(true);
   const [phase, setPhase] = useState<TitlePhase>("in");
   const [displayText, setDisplayText] = useState(() => site.name.toUpperCase());
-  const { openReel } = useReel();
+  const { openReel, isOpen: isReelOpen } = useReel();
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (inView && !isReelOpen) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }, [inView, isReelOpen]);
 
   useEffect(() => {
     const target = site.name.toUpperCase();
@@ -111,6 +134,7 @@ export function HeroReel({ site }: { site: SiteData }) {
 
   return (
     <section
+      ref={sectionRef}
       onClick={openReel}
       className="relative w-full max-w-[2400px] mx-auto h-[85vh] min-[810px]:h-screen overflow-hidden bg-black cursor-pointer select-none"
     >

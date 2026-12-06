@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Film } from "@/data/films";
+import { buildSanitySrcSet, optimizeSanityImage } from "@/sanity/image";
 
 interface FilmTileProps {
   film: Film;
@@ -12,21 +13,35 @@ interface FilmTileProps {
 export function FilmTile({ film, wide = false }: FilmTileProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [hovered, setHovered] = useState(false);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
   const [cursor, setCursor] = useState({ x: 0, y: 0 });
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!shouldLoadVideo || !video) return;
+    if (hovered) {
+      video.currentTime = 0;
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }, [hovered, shouldLoadVideo]);
 
   const handleMouseEnter = () => {
     setHovered(true);
-    if (videoRef.current) {
-      videoRef.current.currentTime = 0;
-      videoRef.current.play().catch(() => {});
+    if (!film.previewClip || shouldLoadVideo) return;
+
+    const supportsHover =
+      typeof window !== "undefined" &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (supportsHover) {
+      setShouldLoadVideo(true);
     }
   };
 
   const handleMouseLeave = () => {
     setHovered(false);
-    if (videoRef.current) {
-      videoRef.current.pause();
-    }
   };
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -40,6 +55,21 @@ export function FilmTile({ film, wide = false }: FilmTileProps) {
   const metaParts = [film.client, film.category, String(film.year)].filter(
     Boolean
   );
+
+  const posterSrc = optimizeSanityImage(film.poster, {
+    width: wide ? 1440 : 960,
+    quality: 78,
+  });
+  const posterSrcSet = buildSanitySrcSet(
+    film.poster,
+    wide ? [640, 1024, 1440, 1920] : [480, 800, 1200],
+    78
+  );
+  const posterSizes = wide
+    ? "(min-width: 1440px) 1392px, 100vw"
+    : "(min-width: 1024px) 48vw, (min-width: 810px) 50vw, 100vw";
+
+  const showVideo = hovered && videoReady && Boolean(film.previewClip);
 
   return (
     <Link
@@ -58,26 +88,30 @@ export function FilmTile({ film, wide = false }: FilmTileProps) {
         {/* Poster */}
         {film.poster && (
           <img
-            src={film.poster}
+            src={posterSrc}
+            srcSet={posterSrcSet}
+            sizes={posterSizes}
             alt={film.posterAlt || film.title}
             loading="lazy"
+            decoding="async"
             className={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] ${
-              hovered && film.previewClip ? "opacity-0" : "opacity-100"
+              showVideo ? "opacity-0" : "opacity-100"
             }`}
           />
         )}
 
-        {/* Hover Preview Clip */}
-        {film.previewClip && (
+        {/* Hover Preview Clip — mounted lazily on first desktop hover */}
+        {film.previewClip && shouldLoadVideo && (
           <video
             ref={videoRef}
             src={film.previewClip}
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="auto"
+            onCanPlay={() => setVideoReady(true)}
             className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${
-              hovered ? "opacity-100" : "opacity-0 pointer-events-none"
+              showVideo ? "opacity-100" : "opacity-0 pointer-events-none"
             }`}
           />
         )}
