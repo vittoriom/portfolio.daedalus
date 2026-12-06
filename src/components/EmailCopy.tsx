@@ -25,7 +25,7 @@ export function EmailCopy({ email }: EmailCopyProps) {
       onClick={handleCopy}
       className="group w-full text-left border-t border-b border-[var(--border)] py-8 md:py-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer transition-colors hover:border-[var(--text-muted)]"
     >
-      <span className="type-section text-[28px] sm:text-[40px] md:text-[56px] break-all text-[var(--text-primary)] group-hover:text-[var(--text-hover)] transition-colors">
+      <span className="type-section type-contact-email break-all text-[var(--text-primary)] group-hover:text-[var(--text-hover)] transition-colors">
         {email}
       </span>
       <span
