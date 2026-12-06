@@ -135,7 +135,7 @@ export function HeroReel({ site }: { site: SiteData }) {
       {/* Top-Right REC + Live Timecode */}
       <div className="absolute top-[84px] min-[810px]:top-24 right-4 min-[810px]:right-6 flex items-center gap-3 pointer-events-none">
         <span className="w-2 h-2 rounded-full bg-[var(--accent-red)] animate-rec" />
-        <Timecode start="00:00:24:12" fps={25} />
+        <Timecode randomStartRange={[0, 20 * 60]} fps={25} />
       </div>
 
       {/* Bottom Hero Title & Controls */}

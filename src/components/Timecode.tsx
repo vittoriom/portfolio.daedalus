@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 interface TimecodeProps {
   start?: string;
+  randomStartRange?: [number, number];
   fps?: number;
   running?: boolean;
   className?: string;
@@ -30,15 +31,35 @@ function formatTimecode(totalFrames: number, fps: number): string {
 
 export function Timecode({
   start = "00:00:24:12",
+  randomStartRange,
   fps = 25,
   running = true,
   className = "",
 }: TimecodeProps) {
   const safeFps = Math.max(1, Math.round(fps || 25));
-  const [frames, setFrames] = useState(() => parseTimecode(start, safeFps));
+  const randomMin = randomStartRange?.[0];
+  const randomMax = randomStartRange?.[1];
+  const [frames, setFrames] = useState(() =>
+    randomMin !== undefined && randomMax !== undefined
+      ? Math.max(0, Math.round(Math.min(randomMin, randomMax) * safeFps))
+      : parseTimecode(start, safeFps)
+  );
 
   useEffect(() => {
-    const base = parseTimecode(start, safeFps);
+    let base: number;
+    if (randomMin !== undefined && randomMax !== undefined) {
+      const minFrames = Math.max(
+        0,
+        Math.round(Math.min(randomMin, randomMax) * safeFps)
+      );
+      const maxFrames = Math.max(
+        minFrames,
+        Math.round(Math.max(randomMin, randomMax) * safeFps)
+      );
+      base = minFrames + Math.floor(Math.random() * (maxFrames - minFrames + 1));
+    } else {
+      base = parseTimecode(start, safeFps);
+    }
     setFrames(base);
 
     if (
@@ -58,7 +79,7 @@ export function Timecode({
     }, 1000 / safeFps);
 
     return () => window.clearInterval(id);
-  }, [start, safeFps, running]);
+  }, [start, randomMin, randomMax, safeFps, running]);
 
   return (
     <span
