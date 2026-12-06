@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { R2HeroVideoInput } from "../components/R2VideoInput";
 
 export const siteSettingsType = defineType({
   name: "siteSettings",
@@ -30,15 +31,14 @@ export const siteSettingsType = defineType({
       initialValue: "Independent filmmaker · Direction & cinematography",
     }),
     defineField({
-      name: "heroVideo",
-      title: "Hero / Showreel Video (MP4)",
-      type: "file",
-      options: { accept: "video/mp4,video/webm" },
-    }),
-    defineField({
       name: "heroVideoUrl",
-      title: "Hero / Showreel Video URL (fallback)",
+      title: "Hero / Showreel Video (Cloudflare R2)",
+      description:
+        "Upload MP4/WebM directly to Cloudflare R2 (zero Sanity bandwidth) or paste a direct video URL.",
       type: "url",
+      components: {
+        input: R2HeroVideoInput,
+      },
     }),
     defineField({
       name: "heroPoster",

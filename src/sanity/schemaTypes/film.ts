@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { R2PreviewVideoInput } from "../components/R2VideoInput";
 
 export const filmType = defineType({
   name: "film",
@@ -119,17 +120,14 @@ export const filmType = defineType({
       type: "url",
     }),
     defineField({
-      name: "previewClip",
-      title: "Hover Preview Clip (MP4 / WebM)",
-      description: "Short muted looping clip played on hover",
-      type: "file",
-      options: { accept: "video/mp4,video/webm" },
-    }),
-    defineField({
       name: "previewClipUrl",
-      title: "Hover Preview URL (optional fallback)",
-      description: "Used only if no Preview Clip file is uploaded above",
+      title: "Hover Preview Clip (Cloudflare R2)",
+      description:
+        "Short muted looping clip played on hover. Uploads directly to Cloudflare R2 (zero Sanity bandwidth).",
       type: "url",
+      components: {
+        input: R2PreviewVideoInput,
+      },
     }),
     defineField({
       name: "stills",

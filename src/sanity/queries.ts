@@ -42,7 +42,6 @@ interface RawSanityFilm {
   aspect?: string;
   logline?: string;
   videoUrl?: string;
-  previewClipAssetUrl?: string;
   previewClipUrl?: string;
   posterAssetUrl?: string;
   posterUrl?: string;
@@ -69,7 +68,6 @@ const FILMS_QUERY = `*[_type == "film"] | order(order asc, year desc) {
   aspect,
   logline,
   videoUrl,
-  "previewClipAssetUrl": previewClip.asset->url,
   previewClipUrl,
   "posterAssetUrl": poster.asset->url,
   posterUrl,
@@ -89,7 +87,6 @@ const SITE_SETTINGS_QUERY = `*[_type == "siteSettings" && _id == "siteSettings"]
   roleBadge,
   heroSubtitle,
   tagline,
-  "heroVideoAssetUrl": heroVideo.asset->url,
   heroVideoUrl,
   "heroPosterAssetUrl": heroPoster.asset->url,
   "ogImageAssetUrl": ogImage.asset->url,
@@ -118,7 +115,7 @@ function mapSanityFilm(raw: RawSanityFilm, idx: number): Film {
     aspect: (raw.aspect as AspectRatio) || "16:9",
     logline: raw.logline || "",
     videoUrl: raw.videoUrl || "",
-    previewClip: raw.previewClipAssetUrl || raw.previewClipUrl || "",
+    previewClip: raw.previewClipUrl || "",
     poster: raw.posterAssetUrl || raw.posterUrl || "",
     posterAlt: raw.title || "Film poster",
     featured: Boolean(raw.featured),
@@ -200,10 +197,7 @@ export async function getSiteSettings(): Promise<SiteData> {
         ? (doc.socials as { label: string; href: string }[])
         : fallback.socials;
 
-    const heroVideo =
-      (doc.heroVideoAssetUrl as string) ||
-      (doc.heroVideoUrl as string) ||
-      fallback.heroVideo;
+    const heroVideo = (doc.heroVideoUrl as string) || fallback.heroVideo;
 
     const heroPoster = optimizeSanityImage(
       (doc.heroPosterAssetUrl as string) || fallback.heroPoster,
